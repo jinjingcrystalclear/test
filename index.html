@@ -1,0 +1,1207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cyber Wellness Quest: Be Kind, Brave & Safe!</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Comic Sans MS', 'Chalkboard SE', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background-attachment: fixed;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 15px;
+            overflow-x: hidden;
+        }
+
+        .game-container {
+            background: linear-gradient(180deg, #ffffff 0%, #f8f9fa 100%);
+            border-radius: 40px;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.3), 0 0 0 2px rgba(255, 255, 255, 0.5) inset;
+            padding: 35px;
+            width: 100%;
+            max-width: 700px;
+            text-align: center;
+            position: relative;
+            animation: slideInUp 0.6s ease-out;
+        }
+
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        h1 {
+            color: #667eea;
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+            letter-spacing: -0.5px;
+        }
+
+        .theme-sub {
+            background: linear-gradient(135deg, #84fab0 0%, #8fd3f4 100%);
+            color: #2d5016;
+            font-size: 1.2rem;
+            font-weight: bold;
+            padding: 12px 20px;
+            border-radius: 25px;
+            display: inline-block;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 15px rgba(132, 250, 176, 0.3);
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+        }
+
+        .screen {
+            display: none;
+            animation: fadeIn 0.4s ease-in;
+        }
+
+        .active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* ===== START SCREEN ===== */
+        .hero-image {
+            width: 150px;
+            height: 150px;
+            margin: 0 auto 25px;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+        }
+
+        .input-group {
+            margin-bottom: 25px;
+        }
+
+        .input-label {
+            display: block;
+            color: #475569;
+            font-weight: 600;
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+        }
+
+        input[type="text"] {
+            padding: 15px 20px;
+            font-size: 1.2rem;
+            border: 3px solid #e2e8f0;
+            border-radius: 20px;
+            width: 100%;
+            max-width: 350px;
+            text-align: center;
+            outline: none;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        input[type="text"]:focus {
+            border-color: #667eea;
+            box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.1);
+            transform: scale(1.02);
+        }
+
+        .level-selector {
+            margin: 30px 0;
+        }
+
+        .level-title {
+            color: #334155;
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        .level-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            border: none;
+            padding: 18px 32px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+            position: relative;
+            overflow: hidden;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .btn:active::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .btn:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn:active {
+            transform: translateY(-2px);
+        }
+
+        .level-p1 {
+            background: linear-gradient(135deg, #84fab0 0%, #8fd3f4 100%);
+            color: #1a5d4d;
+            box-shadow: 0 8px 0px #5ba38d;
+        }
+
+        .level-p2 {
+            background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+            color: #7d2e3d;
+            box-shadow: 0 8px 0px #d77a91;
+        }
+
+        .level-p3 {
+            background: linear-gradient(135deg, #30cfd0 0%, #330867 100%);
+            color: #ffffff;
+            box-shadow: 0 8px 0px #1a5c8e;
+        }
+
+        /* ===== GAME SCREEN ===== */
+        .stats-bar {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+            background: linear-gradient(135deg, #f8f9fa 0%, #e2e8f0 100%);
+            padding: 18px;
+            border-radius: 25px;
+            margin-bottom: 30px;
+            border: 2px solid #cbd5e1;
+        }
+
+        .stat-item {
+            background: white;
+            padding: 12px;
+            border-radius: 15px;
+            font-weight: 700;
+            font-size: 1rem;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+        }
+
+        .stat-item:hover {
+            transform: scale(1.05);
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 12px;
+            background: #e2e8f0;
+            border-radius: 10px;
+            margin-top: 8px;
+            overflow: hidden;
+            border: 2px solid #cbd5e1;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #84fab0 0%, #8fd3f4 100%);
+            transition: width 0.4s ease;
+            border-radius: 8px;
+        }
+
+        .character-display {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 25px;
+            animation: characterBounce 0.6s ease-out;
+        }
+
+        @keyframes characterBounce {
+            0% { transform: scale(0.3); opacity: 0; }
+            70% { transform: scale(1.1); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .scenario-box {
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+            border: 3px solid #667eea;
+            border-radius: 25px;
+            padding: 28px;
+            margin-bottom: 25px;
+            font-size: 1.35rem;
+            line-height: 1.7;
+            color: #1e293b;
+            font-weight: 500;
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.15);
+            animation: slideDown 0.4s ease-out;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .options-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .option-btn {
+            background: white;
+            color: #334155;
+            border: 3px solid #e2e8f0;
+            padding: 18px 22px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 20px;
+            cursor: pointer;
+            text-align: left;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .option-btn::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 5px;
+            height: 100%;
+            background: #667eea;
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.3s ease;
+        }
+
+        .option-btn:hover {
+            background: #f8fafc;
+            border-color: #94a3b8;
+            transform: translateX(8px);
+        }
+
+        .option-btn:hover::before {
+            transform: scaleX(1);
+        }
+
+        .option-btn:disabled {
+            cursor: not-allowed;
+            opacity: 0.7;
+        }
+
+        .option-icon {
+            width: 24px;
+            height: 24px;
+            font-size: 1.4rem;
+        }
+
+        /* ===== FEEDBACK ===== */
+        .learning-feedback {
+            margin-top: 20px;
+            padding: 20px;
+            border-radius: 25px;
+            font-size: 1.15rem;
+            display: none;
+            text-align: left;
+            animation: popIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        @keyframes popIn {
+            0% { 
+                transform: scale(0.7) rotateX(-10deg);
+                opacity: 0;
+            }
+            100% { 
+                transform: scale(1) rotateX(0);
+                opacity: 1;
+            }
+        }
+
+        .feedback-correct {
+            background: linear-gradient(135deg, #dcfce7 0%, #bbf7d0 100%);
+            border: 3px solid #22c55e;
+            color: #166534;
+        }
+
+        .feedback-wrong {
+            background: linear-gradient(135deg, #fee2e2 0%, #fecaca 100%);
+            border: 3px solid #ef4444;
+            color: #991b1b;
+        }
+
+        .feedback-headline {
+            font-weight: bold;
+            font-size: 1.4rem;
+            margin-bottom: 12px;
+        }
+
+        .feedback-explanation {
+            line-height: 1.6;
+            font-weight: 500;
+        }
+
+        .feedback-actions {
+            text-align: right;
+            margin-top: 15px;
+        }
+
+        /* ===== END SCREEN ===== */
+        .end-screen-hero {
+            width: 180px;
+            height: 180px;
+            margin: 0 auto 25px;
+            animation: celebrate 0.6s ease-out;
+        }
+
+        @keyframes celebrate {
+            0% { transform: scale(0) rotate(-180deg); }
+            70% { transform: scale(1.1) rotate(10deg); }
+            100% { transform: scale(1) rotate(0); }
+        }
+
+        h2 {
+            color: #667eea;
+            font-size: 2.3rem;
+            margin-bottom: 20px;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.1);
+        }
+
+        .summary-card {
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+            border: 2px solid #667eea;
+            border-radius: 20px;
+            padding: 20px;
+            margin-bottom: 25px;
+            text-align: left;
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.1);
+        }
+
+        .summary-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid #e2e8f0;
+            font-size: 1.1rem;
+            color: #475569;
+        }
+
+        .summary-item:last-child {
+            border-bottom: none;
+        }
+
+        .summary-label {
+            font-weight: 600;
+        }
+
+        .summary-value {
+            color: #667eea;
+            font-weight: 700;
+            font-size: 1.3rem;
+        }
+
+        .leaderboard-title {
+            color: #667eea;
+            font-size: 1.8rem;
+            margin: 30px 0 20px 0;
+            font-weight: 700;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0 10px;
+            margin-bottom: 25px;
+        }
+
+        th {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        th:first-child {
+            border-top-left-radius: 15px;
+            border-bottom-left-radius: 15px;
+        }
+
+        th:last-child {
+            border-top-right-radius: 15px;
+            border-bottom-right-radius: 15px;
+        }
+
+        td {
+            background: white;
+            padding: 15px;
+            border-top: 2px solid #e2e8f0;
+            border-bottom: 2px solid #e2e8f0;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        tr:hover td {
+            background: #f8fafc;
+            transform: scale(1.02);
+        }
+
+        td:first-child {
+            border-left: 2px solid #e2e8f0;
+            border-top-left-radius: 12px;
+            border-bottom-left-radius: 12px;
+            color: #667eea;
+            font-size: 1.2rem;
+        }
+
+        td:last-child {
+            border-right: 2px solid #e2e8f0;
+            border-top-right-radius: 12px;
+            border-bottom-right-radius: 12px;
+            color: #eab308;
+        }
+
+        /* ===== AVATAR SELECTOR ===== */
+        .avatar-selector {
+            margin: 25px 0;
+        }
+
+        .avatar-selector-title {
+            color: #334155;
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .avatar-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(70px, 1fr));
+            gap: 12px;
+            max-width: 400px;
+            margin: 0 auto 25px;
+        }
+
+        .avatar-btn {
+            width: 70px;
+            height: 70px;
+            border: 3px solid #e2e8f0;
+            border-radius: 15px;
+            background: white;
+            cursor: pointer;
+            padding: 5px;
+            transition: all 0.3s ease;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .avatar-btn:hover {
+            transform: scale(1.1);
+            border-color: #667eea;
+        }
+
+        .avatar-btn.selected {
+            border-color: #667eea;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+            transform: scale(1.15);
+        }
+
+        .avatar-btn svg {
+            width: 100%;
+            height: 100%;
+        }
+
+        /* ===== CONFETTI ===== */
+        .confetti {
+            position: fixed;
+            pointer-events: none;
+            opacity: 1;
+            animation: confettiFall 3s ease-out forwards;
+        }
+
+        @keyframes confettiFall {
+            to {
+                opacity: 0;
+                transform: translateY(500px) rotate(360deg);
+            }
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 600px) {
+            .game-container {
+                padding: 20px;
+            }
+
+            h1 {
+                font-size: 2rem;
+            }
+
+            .stats-bar {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 8px;
+                padding: 12px;
+            }
+
+            .scenario-box {
+                font-size: 1.1rem;
+                padding: 18px;
+                margin-bottom: 15px;
+            }
+
+            .option-btn {
+                font-size: 1rem;
+                padding: 15px 16px;
+            }
+
+            .avatar-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        .loading-spinner {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #667eea;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+
+<div class="game-container">
+    <h1>🚀 Cyber Quest!</h1>
+    <div class="theme-sub">🛡️ Be Kind • Be Brave • Be Safe Online</div>
+
+    <!-- START SCREEN -->
+    <div id="start-screen" class="screen active">
+        <svg class="hero-image" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="100" cy="50" r="30" fill="#667eea"/>
+            <ellipse cx="100" cy="110" rx="35" ry="45" fill="#84fab0"/>
+            <circle cx="75" cy="40" r="8" fill="#1a5d4d"/>
+            <circle cx="125" cy="40" r="8" fill="#1a5d4d"/>
+            <path d="M 90 55 Q 100 65 110 55" stroke="#ffffff" stroke-width="3" fill="none" stroke-linecap="round"/>
+            <circle cx="70" cy="110" r="12" fill="#30cfd0"/>
+            <circle cx="130" cy="110" r="12" fill="#30cfd0"/>
+            <ellipse cx="100" cy="150" rx="20" ry="15" fill="#fa709a"/>
+        </svg>
+
+        <div class="input-group">
+            <label class="input-label">What is your name?</label>
+            <input type="text" id="player-name" placeholder="Type your name here..." maxlength="15">
+        </div>
+
+        <div class="avatar-selector">
+            <p class="avatar-selector-title">Choose your character:</p>
+            <div class="avatar-grid" id="avatar-grid"></div>
+        </div>
+
+        <div class="level-selector">
+            <p class="level-title">Select your challenge level:</p>
+            <div class="level-buttons">
+                <button class="btn level-p1" onclick="startGame(1)">🌱 Primary 1</button>
+                <button class="btn level-p2" onclick="startGame(2)">📘 Primary 2</button>
+                <button class="btn level-p3" onclick="startGame(3)">🏆 Primary 3</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- GAME SCREEN -->
+    <div id="game-screen" class="screen">
+        <div id="character-display" class="character-display"></div>
+
+        <div class="stats-bar">
+            <div class="stat-item" style="color: #667eea;">
+                <div id="stat-level">Level: P1</div>
+            </div>
+            <div class="stat-item">
+                <div id="stat-progress">Question 1/8</div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progress-fill"></div>
+                </div>
+            </div>
+            <div class="stat-item" style="color: #eab308;">
+                <div>⭐ Score</div>
+                <div id="stat-score">0</div>
+            </div>
+            <div class="stat-item" style="color: #ef4444;">
+                <div>⏱️ Time</div>
+                <div id="stat-timer">0s</div>
+            </div>
+        </div>
+
+        <div class="scenario-box" id="question-text">Loading game scenario...</div>
+
+        <div class="options-list" id="options-container"></div>
+
+        <div id="feedback-box" class="learning-feedback">
+            <div class="feedback-headline" id="feedback-headline"></div>
+            <div class="feedback-explanation" id="feedback-explanation"></div>
+            <div class="feedback-actions">
+                <button class="btn level-p1" id="next-btn" style="padding: 10px 28px; font-size: 1rem;" onclick="advanceQuestion()">Continue ➡️</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- END SCREEN -->
+    <div id="end-screen" class="screen">
+        <svg class="end-screen-hero" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="100" cy="50" r="35" fill="#667eea"/>
+            <ellipse cx="100" cy="120" rx="40" ry="50" fill="#84fab0"/>
+            <circle cx="70" cy="35" r="8" fill="#1a5d4d"/>
+            <circle cx="130" cy="35" r="8" fill="#1a5d4d"/>
+            <path d="M 85 55 Q 100 70 115 55" stroke="#ffffff" stroke-width="3" fill="none" stroke-linecap="round"/>
+            <polygon points="60,100 70,115 75,100" fill="#ffd700"/>
+            <polygon points="140,100 150,115 155,100" fill="#ffd700"/>
+            <circle cx="100" cy="60" r="45" fill="none" stroke="#ffd700" stroke-width="3" opacity="0.3"/>
+        </svg>
+
+        <h2>🎉 Amazing Work, <span id="summary-name" style="color: #667eea;">Hero</span>! 🎉</h2>
+
+        <div class="summary-card">
+            <div class="summary-item">
+                <span class="summary-label">Level Completed:</span>
+                <span class="summary-value" id="summary-level">P1</span>
+            </div>
+            <div class="summary-item">
+                <span class="summary-label">Correct Answers:</span>
+                <span class="summary-value" id="summary-correct">0</span> / 8
+            </div>
+            <div class="summary-item">
+                <span class="summary-label">Time Taken:</span>
+                <span class="summary-value" id="summary-time">0</span>s
+            </div>
+            <div class="summary-item">
+                <span class="summary-label">Total Score:</span>
+                <span class="summary-value" id="summary-score" style="color: #eab308;">0</span> pts
+            </div>
+        </div>
+
+        <h3 class="leaderboard-title">🏆 Top Cyber Heroes</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Rank</th>
+                    <th>Hero Name</th>
+                    <th>Level</th>
+                    <th>Score</th>
+                </tr>
+            </thead>
+            <tbody id="leaderboard-body"></tbody>
+        </table>
+
+        <button class="btn level-p1" onclick="resetGame()">🔄 Play Again</button>
+    </div>
+</div>
+
+<script>
+    // ===== AVATAR DATA =====
+    const avatarData = [
+        { id: 'brave', name: 'Brave Shield', color: '#667eea' },
+        { id: 'smart', name: 'Smart Brain', color: '#84fab0' },
+        { id: 'kind', name: 'Kind Heart', color: '#fa709a' },
+        { id: 'safe', name: 'Safe Guard', color: '#30cfd0' }
+    ];
+
+    // ===== SVG AVATAR GENERATORS =====
+    function generateAvatarSVG(avatarId) {
+        const avatars = {
+            brave: `<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="100" cy="60" r="35" fill="#667eea"/>
+                <rect x="65" y="95" width="70" height="50" rx="10" fill="#667eea"/>
+                <circle cx="80" cy="45" r="7" fill="#1a5d4d"/>
+                <circle cx="120" cy="45" r="7" fill="#1a5d4d"/>
+                <path d="M 90 65 Q 100 75 110 65" stroke="#fff" stroke-width="3" fill="none"/>
+                <rect x="60" y="140" width="20" height="40" fill="#90a4ae" rx="5"/>
+                <rect x="120" y="140" width="20" height="40" fill="#90a4ae" rx="5"/>
+                <polygon points="100,20 110,35 90,35" fill="#ffd700"/>
+            </svg>`,
+            smart: `<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="100" cy="55" r="32" fill="#84fab0"/>
+                <rect x="70" y="100" width="60" height="55" rx="8" fill="#84fab0"/>
+                <circle cx="80" cy="40" r="6" fill="#1a5d4d"/>
+                <circle cx="120" cy="40" r="6" fill="#1a5d4d"/>
+                <circle cx="100" cy="65" r="10" fill="#667eea"/>
+                <rect x="60" y="145" width="18" height="35" fill="#667eea" rx="5"/>
+                <rect x="122" y="145" width="18" height="35" fill="#667eea" rx="5"/>
+                <circle cx="100" cy="30" r="8" fill="#ffd700"/>
+            </svg>`,
+            kind: `<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="100" cy="55" r="35" fill="#fa709a"/>
+                <ellipse cx="100" cy="115" rx="38" ry="45" fill="#fa709a"/>
+                <circle cx="75" cy="40" r="7" fill="#1a5d4d"/>
+                <circle cx="125" cy="40" r="7" fill="#1a5d4d"/>
+                <path d="M 85 60 Q 100 75 115 60" stroke="#fff" stroke-width="3" fill="none"/>
+                <path d="M 60 90 L 50 110" stroke="#ffd700" stroke-width="4" stroke-linecap="round"/>
+                <path d="M 140 90 L 150 110" stroke="#ffd700" stroke-width="4" stroke-linecap="round"/>
+            </svg>`,
+            safe: `<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                <path d="M 100 20 L 130 40 L 130 90 Q 100 120 100 120 Q 70 90 70 40 Z" fill="#30cfd0"/>
+                <circle cx="85" cy="50" r="6" fill="#1a5d4d"/>
+                <circle cx="115" cy="50" r="6" fill="#1a5d4d"/>
+                <circle cx="100" cy="75" r="8" fill="#667eea"/>
+                <path d="M 90 90 Q 100 100 110 90" stroke="#fff" stroke-width="3" fill="none"/>
+            </svg>`
+        };
+        return avatars[avatarId] || avatars.brave;
+    }
+
+    function generateCharacterDisplay(avatarId) {
+        return generateAvatarSVG(avatarId);
+    }
+
+    // ===== INIT AVATAR GRID =====
+    function initAvatarGrid() {
+        const grid = document.getElementById('avatar-grid');
+        grid.innerHTML = '';
+        avatarData.forEach(avatar => {
+            const btn = document.createElement('button');
+            btn.className = 'avatar-btn';
+            if (avatar.id === 'brave') btn.classList.add('selected');
+            btn.innerHTML = generateAvatarSVG(avatar.id);
+            btn.title = avatar.name;
+            btn.onclick = () => selectAvatar(avatar.id, btn);
+            grid.appendChild(btn);
+        });
+    }
+
+    let selectedAvatar = 'brave';
+
+    function selectAvatar(avatarId, element) {
+        selectedAvatar = avatarId;
+        document.querySelectorAll('.avatar-btn').forEach(btn => {
+            btn.classList.remove('selected');
+        });
+        element.classList.add('selected');
+    }
+
+    // ===== AUDIO =====
+    let audioCtx = null;
+
+    function initAudio() {
+        if (!audioCtx) {
+            audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+    }
+
+    function playSound(type) {
+        if (!audioCtx) return;
+        let osc = audioCtx.createOscillator();
+        let gainNode = audioCtx.createGain();
+        osc.connect(gainNode);
+        gainNode.connect(audioCtx.destination);
+
+        if (type === 'correct') {
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(523.25, audioCtx.currentTime);
+            osc.frequency.setValueAtTime(659.25, audioCtx.currentTime + 0.08);
+            osc.frequency.setValueAtTime(783.99, audioCtx.currentTime + 0.16);
+            gainNode.gain.setValueAtTime(0.2, audioCtx.currentTime);
+            gainNode.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.35);
+            osc.start(); osc.stop(audioCtx.currentTime + 0.35);
+        } else if (type === 'wrong') {
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(261.63, audioCtx.currentTime);
+            osc.frequency.linearRampToValueAtTime(146.83, audioCtx.currentTime + 0.25);
+            gainNode.gain.setValueAtTime(0.25, audioCtx.currentTime);
+            gainNode.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.25);
+            osc.start(); osc.stop(audioCtx.currentTime + 0.25);
+        }
+    }
+
+    // ===== CONFETTI =====
+    function createConfetti() {
+        for (let i = 0; i < 50; i++) {
+            const confetti = document.createElement('div');
+            confetti.className = 'confetti';
+            confetti.innerHTML = ['🎉', '⭐', '🎊', '✨', '🏆'][Math.floor(Math.random() * 5)];
+            confetti.style.left = Math.random() * 100 + '%';
+            confetti.style.top = '-10px';
+            confetti.style.fontSize = (Math.random() * 15 + 10) + 'px';
+            confetti.style.opacity = Math.random() * 0.7 + 0.3;
+            document.body.appendChild(confetti);
+            setTimeout(() => confetti.remove(), 3000);
+        }
+    }
+
+    // ===== QUESTION BANK =====
+    const questionBank = {
+        1: [
+            {
+                q: "Someone sends you an ugly face drawing in a chat message to make fun of you. What should you do?",
+                options: ["Send an uglier face back to them.", "Stop talking to them and tell a parent or teacher immediately.", "Cry alone in your room."],
+                correct: 1,
+                lesson: "Never fight back with mean words or hide your feelings! Speaking to a trusted adult right away helps solve the problem safely."
+            },
+            {
+                q: "A classmate types 'You are bad at games!' in a shared chatroom. Is this text kind or unkind?",
+                options: ["It is unkind cyberbullying.", "It is kind and funny.", "It is completely fine."],
+                correct: 0,
+                lesson: "Typing words that put down others or make them feel bad is cyberbullying. We should always use uplifting words!"
+            },
+            {
+                q: "You see someone being mean to your best friend on an iPad game. How can you 'Be Brave'?",
+                options: ["Ignore it and pretend you didn't see anything.", "Tell a trusted adult, like your teacher, about what happened.", "Type mean words to the bully."],
+                correct: 1,
+                lesson: "Being brave doesn't mean fighting! It means getting help from an adult instead of turning a blind eye."
+            },
+            {
+                q: "A person you do not know online asks for your real name and which primary school you go to. What do you do?",
+                options: ["Tell them right away to be polite.", "Make up a fake school name.", "Do not tell them. Tell your parents instead."],
+                correct: 2,
+                lesson: "Keep your personal details safe! Strangers online do not need to know your real name or school information."
+            },
+            {
+                q: "You feel sad or angry because of a message you read online. What is the best thing to do?",
+                options: ["Put down the device and talk to a parent or family member.", "Keep looking at it until you feel angrier.", "Smash the computer screen."],
+                correct: 0,
+                lesson: "Taking a physical break from screens and talking to a parent is the quickest way to make your heart feel better."
+            },
+            {
+                q: "Is it okay to use mean words online if you say 'I was just joking' right after?",
+                options: ["Yes, jokes cannot hurt anyone's feelings.", "No, mean words still hurt people, even online. We must 'Be Kind'.", "Yes, if they are your friend."],
+                correct: 1,
+                lesson: "Words on screens hurt just as much as spoken ones. A joke isn't a joke if it makes someone else sad."
+            },
+            {
+                q: "Your tablet screen suddenly shows a strange, scary pop-up picture. What should you do?",
+                options: ["Click all the buttons on the picture.", "Hide the tablet under your pillow.", "Show it to an adult immediately."],
+                correct: 2,
+                lesson: "Don't click strange pop-ups! Show an adult right away so they can safely close it down for you."
+            },
+            {
+                q: "Our school theme says 'Be Kind Online'. What is a great example of being kind online?",
+                options: ["Sending nice and encouraging words to classmates.", "Ignoring people when they ask you for help.", "Telling someone their game character looks silly."],
+                correct: 0,
+                lesson: "Simple compliments, kind feedback, and helpful text choices build a friendly online school community!"
+            }
+        ],
+        2: [
+            {
+                q: "A player in an online game keeps blocking your character on purpose and typing mean things to you. What should you do?",
+                options: ["Use the game's 'Mute' or 'Block' tool and tell an adult.", "Follow them around and do it back.", "Stop playing games forever."],
+                correct: 0,
+                lesson: "Mute and block features are your built-in shields! Use them to stop toxic behavior immediately without matching their bad actions."
+            },
+            {
+                q: "Your online friend asks for your secret game password so they can share some free digital coins with you. Should you give it?",
+                options: ["Yes, because free coins are awesome!", "No. Never share your password with anyone except your parents.", "Yes, but tell them to change it back later."],
+                correct: 1,
+                lesson: "Passwords protect your digital home. Real friends will never demand your password or access keys."
+            },
+            {
+                q: "You see a mean, mocking comment left on a classmate's shared drawing project. How can you show you are 'Brave' and 'Kind'?",
+                options: ["Leave a supportive comment for your classmate and report the mean comment.", "Join in and add a funny joke about the drawing.", "Do nothing because it is none of your business."],
+                correct: 0,
+                lesson: "Standing up for a classmate makes you an Upstander. Positive comments drown out mean ones!"
+            },
+            {
+                q: "Someone creates a group chat and says: 'Let's all leave out Sam and not let him join our online game group.' What is this?",
+                options: ["Just a normal game rule.", "Online exclusion, which is a type of cyberbullying.", "A fun team activity."],
+                correct: 1,
+                lesson: "Intentionally leaving someone out of group chats or games is a form of digital bullying called exclusion. Include others to be kind!"
+            },
+            {
+                q: "You accidentally typed something that made your classmate upset online. What is the proper step to take?",
+                options: ["Delete the message and pretend you never wrote it.", "Say sorry sincerely and learn to think before typing next time.", "Blame someone else for using your account."],
+                correct: 1,
+                lesson: "Everyone makes mistakes. Owning up, apologizing sincerely, and learning to filter your inputs is true digital citizenship."
+            },
+            {
+                q: "To 'Be Safe Online', what is the safest choice for creating an online game username?",
+                options: ["Your full name, birth year, and school name.", "A creative nickname that does not reveal personal details (e.g., CoolCat88).", "Your home address."],
+                correct: 1,
+                lesson: "Keep your identifying info completely offline. Nicknames shield your identity from strangers."
+            },
+            {
+                q: "A player you met online yesterday asks you to turn on your webcam or video chat. What should you do?",
+                options: ["Turn it on so they can see your room.", "Say no and tell your parents. Never video chat with strangers.", "Ask them to turn theirs on first."],
+                correct: 1,
+                lesson: "Webcams show your intimate surroundings. Never video call someone unless your parents know them well in the real world."
+            },
+            {
+                q: "True or False: If you see cyberbullying happening to someone else, ignoring it means you are being safe.",
+                options: ["True, because the bully won't notice you.", "False. Standing by and doing nothing lets the bullying continue. 'Be Brave' and report it."],
+                correct: 1,
+                lesson: "Bystanders who do nothing allow bad behavior to thrive. Reporting it safely breaks the cycle without placing you in danger."
+            }
+        ],
+        3: [
+            {
+                q: "A student creates a fake social profile using a classmate's picture just to post silly or embarrassing status updates. What should you do?",
+                options: ["Help report the fake profile to the platform or tell a teacher.", "Follow the profile and laugh at the posts.", "Tell the bully they did a good job editing."],
+                correct: 0,
+                lesson: "Impersonation harms people's reputations. Flagging it to platforms and telling school counselors helps remove the threat quickly."
+            },
+            {
+                q: "Your classmate shared a secret with you in private. Another student tells you to forward that message to a WhatsApp group chat. What do you do?",
+                options: ["Forward it, because group chats are meant for sharing everything.", "Refuse to forward it. Respect your classmate's privacy and 'Be Kind'.", "Read it aloud to other friends at recess instead."],
+                correct: 1,
+                lesson: "Respect private text spaces. Forwarding personal chat snippets violates trust and counts as dynamic bullying."
+            },
+            {
+                q: "You receive an angry, threatening email from an unknown email address. What is the best sequence of actions?",
+                options: ["Reply with angry threats, then close the app.", "Do not reply, take a screenshot for evidence, and show it to an adult.", "Delete it immediately so no one ever finds out."],
+                correct: 1,
+                lesson: "Retaliating escalates arguments, while deleting clears evidence. Capture screenshots as logs so adults can trace the source."
+            },
+            {
+                q: "Does 'Be Brave' mean you should aggressively argue with or yell at cyberbullies directly online?",
+                options: ["Yes, bullies need to be fought directly.", "No. Being brave means standing up for victims calmly, reporting the abuse, and seeking adult support."],
+                correct: 1,
+                lesson: "Feeding the trolls only fuels them. Keep your cool, document the evidence, and walk away to alert authorities."
+            },
+            {
+                q: "You hear a rumor online that someone is spreading unkind lies about a teacher. What should you do?",
+                options: ["Tell your friends to stop sharing it and report it to school staff.", "Share it with 3 more classmates to see if it is true.", "Like and comment on the rumor post."],
+                correct: 0,
+                lesson: "Spreading unverified rumors destroys communities. Be the point where gossip stops spreading!"
+            },
+            {
+                q: "Why is it smart to save evidence (like taking screenshots) if someone is cyberbullying you?",
+                options: ["So you can look at it later when you feel sad.", "To show adults or school authorities so they can identify the bully and help you.", "To print it out and put it up on the school bulletin board."],
+                correct: 1,
+                lesson: "Digital footprints can be altered or erased by culprits. Snapshots act as absolute receipts to bring swift accountability."
+            },
+            {
+                q: "An online pop-up window claims: 'YOU WON A FREE IPAD! Click here right now!' What is the safest response?",
+                options: ["Click it quickly before someone else takes it.", "Close the window. It is likely a scam designed to steal data or install viruses.", "Enter your parents' credit card details to claim it."],
+                correct: 1,
+                lesson: "If it sounds too good to be true, it's an online trap. Phishing tricks lead to malware deployment or identity highjacks."
+            },
+            {
+                q: "Before you post a group photo containing your schoolmates online, what should you verify to 'Be Safe'?",
+                options: ["Make sure everyone looks perfect and funny.", "Ask your friends for permission to ensure they are comfortable with it being online.", "Check if the photo will get a lot of likes."],
+                correct: 1,
+                lesson: "Consent matters online! Respect your peers' choices regarding their data and digital identities."
+            }
+        ]
+    };
+
+    let playerName = "";
+    let currentLevel = 1;
+    let currentQuestionIdx = 0;
+    let score = 0;
+    let startTime;
+    let timerInterval;
+    let timeTaken = 0;
+
+    function startGame(level) {
+        initAudio();
+        const nameInput = document.getElementById('player-name').value.trim();
+        playerName = nameInput ? nameInput : "Cyber Hero";
+        currentLevel = level;
+        currentQuestionIdx = 0;
+        score = 0;
+        timeTaken = 0;
+
+        document.getElementById('stat-level').innerText = "Level: P" + currentLevel;
+        document.getElementById('stat-score').innerText = "0";
+        document.getElementById('stat-timer').innerText = "0s";
+        document.getElementById('character-display').innerHTML = generateCharacterDisplay(selectedAvatar);
+
+        document.getElementById('start-screen').classList.remove('active');
+        document.getElementById('game-screen').classList.add('active');
+
+        startTime = Date.now();
+        timerInterval = setInterval(() => {
+            timeTaken = Math.floor((Date.now() - startTime) / 1000);
+            document.getElementById('stat-timer').innerText = `${timeTaken}s`;
+        }, 1000);
+
+        loadQuestion();
+    }
+
+    function loadQuestion() {
+        document.getElementById('feedback-box').style.display = "none";
+        const progress = ((currentQuestionIdx) / 8) * 100;
+        document.getElementById('progress-fill').style.width = progress + '%';
+        document.getElementById('stat-progress').innerText = `Question ${currentQuestionIdx + 1}/8`;
+
+        const currentQuestion = questionBank[currentLevel][currentQuestionIdx];
+        document.getElementById('question-text').innerText = currentQuestion.q;
+
+        const container = document.getElementById('options-container');
+        container.innerHTML = "";
+
+        currentQuestion.options.forEach((option, idx) => {
+            const button = document.createElement('button');
+            button.className = "option-btn";
+            button.innerHTML = `<span class="option-icon">${idx + 1}</span><span>${option}</span>`;
+            button.onclick = () => checkAnswer(idx, button);
+            container.appendChild(button);
+        });
+    }
+
+    function checkAnswer(selectedIdx, clickedButton) {
+        const currentQuestion = questionBank[currentLevel][currentQuestionIdx];
+        const feedbackBox = document.getElementById('feedback-box');
+        const headline = document.getElementById('feedback-headline');
+        const explanation = document.getElementById('feedback-explanation');
+
+        const buttons = document.querySelectorAll('.option-btn');
+        buttons.forEach(btn => btn.disabled = true);
+
+        if (selectedIdx === currentQuestion.correct) {
+            score++;
+            document.getElementById('stat-score').innerText = score * 100;
+            clickedButton.style.backgroundColor = "#86efac";
+            clickedButton.style.borderColor = "#22c55e";
+            
+            headline.innerText = "🎉 Super Job! That's Right!";
+            feedbackBox.className = "learning-feedback feedback-correct";
+            playSound('correct');
+            createConfetti();
+        } else {
+            clickedButton.style.backgroundColor = "#fca5a5";
+            clickedButton.style.borderColor = "#ef4444";
+            
+            headline.innerText = "💡 That's okay! Let's learn from this:";
+            feedbackBox.className = "learning-feedback feedback-wrong";
+            playSound('wrong');
+        }
+
+        explanation.innerText = currentQuestion.lesson;
+        feedbackBox.style.display = "block";
+    }
+
+    function advanceQuestion() {
+        currentQuestionIdx++;
+        if (currentQuestionIdx < 8) {
+            loadQuestion();
+        } else {
+            endGame();
+        }
+    }
+
+    function endGame() {
+        clearInterval(timerInterval);
+        document.getElementById('game-screen').classList.remove('active');
+        document.getElementById('end-screen').classList.add('active');
+
+        let accuracyPoints = score * 100;
+        let speedBonus = Math.max(0, 500 - (timeTaken * 2));
+        let finalLeaderboardScore = accuracyPoints + speedBonus;
+
+        document.getElementById('summary-name').innerText = playerName;
+        document.getElementById('summary-level').innerText = "P" + currentLevel;
+        document.getElementById('summary-correct').innerText = score;
+        document.getElementById('summary-time').innerText = timeTaken;
+        document.getElementById('summary-score').innerText = finalLeaderboardScore;
+
+        saveToLeaderboard(playerName, currentLevel, finalLeaderboardScore);
+        displayLeaderboard();
+        createConfetti();
+    }
+
+    function saveToLeaderboard(name, level, totalScore) {
+        let leaderboard = JSON.parse(localStorage.getItem('cyberWellnessLeaderboard')) || [];
+        leaderboard.push({ name: name, level: "P" + level, score: totalScore });
+        leaderboard.sort((a, b) => b.score - a.score);
+        leaderboard = leaderboard.slice(0, 5);
+        localStorage.setItem('cyberWellnessLeaderboard', JSON.stringify(leaderboard));
+    }
+
+    function displayLeaderboard() {
+        const leaderboard = JSON.parse(localStorage.getItem('cyberWellnessLeaderboard')) || [];
+        const tbody = document.getElementById('leaderboard-body');
+        tbody.innerHTML = "";
+
+        if (leaderboard.length === 0) {
+            tbody.innerHTML = `<tr><td colspan="4">No cyber heroes listed yet!</td></tr>`;
+            return;
+        }
+
+        leaderboard.forEach((entry, index) => {
+            const row = document.createElement('tr');
+            row.innerHTML = `
+                <td><strong>#${index + 1}</strong></td>
+                <td>${escapeHTML(entry.name)}</td>
+                <td>${entry.level}</td>
+                <td>${entry.score} pts</td>
+            `;
+            tbody.appendChild(row);
+        });
+    }
+
+    function resetGame() {
+        document.getElementById('player-name').value = "";
+        document.getElementById('end-screen').classList.remove('active');
+        document.getElementById('start-screen').classList.add('active');
+        initAvatarGrid();
+    }
+
+    function escapeHTML(str) {
+        return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+
+    // Initialize on page load
+    initAvatarGrid();
+</script>
+
+</body>
+</html>
